@@ -1,0 +1,10 @@
+olist_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: mysql
+      server: "{{ env_var('DB_HOST', 'localhost') }}"
+      port: 3306
+      username: "{{ env_var('DB_USER', 'root') }}"
+      password: "{{ env_var('DB_PASSWORD', 'root') }}"
+      schema: olist_staging

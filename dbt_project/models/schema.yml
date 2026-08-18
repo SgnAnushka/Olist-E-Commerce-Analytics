@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staging model for orders with cleaned timestamps."
+    columns:
+      - name: order_id
+        description: "Primary key of the order."
+        tests:
+          - not_null
+          - unique
+      - name: order_status
+        description: "Current lifecycle status of the order."
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - delivered
+                - shipped
+                - canceled
+                - unavailable
+                - invoiced
+                - processing
+                - created
+                - approved
+
+  - name: dim_customers
+    description: "Customer dimension table with geolocation details."
+    columns:
+      - name: customer_key
+        description: "MD5 surrogate key for customer."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: "Product dimension table with English category translations."
+    columns:
+      - name: product_key
+        description: "MD5 surrogate key for product."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Date dimension spine from 2016-01-01 to 2019-12-31."
+    columns:
+      - name: date_id
+        description: "YYYYMMDD integer surrogate key for date."
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: "Fact table containing order level details and delivery performance."
+    columns:
+      - name: order_id
+        description: "Natural key for order."
+        tests:
+          - not_null
+          - unique
+      - name: customer_key
+        description: "Foreign key referencing dim_customers."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_key
+      - name: order_date_key
+        description: "Foreign key referencing dim_date."
+        tests:
+          - not_null
+
+  - name: fct_order_items
+    description: "Fact table containing line item transactions."
+    columns:
+      - name: order_id
+        description: "Order natural key."
+        tests:
+          - not_null
+      - name: product_key
+        description: "Foreign key referencing dim_products."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_key
+      - name: seller_key
+        description: "Foreign key referencing dim_sellers."
+        tests:
+          - not_null

@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    database: olist_raw
+    schema: olist_raw
+    tables:
+      - name: orders
+        description: "Raw orders data containing status and timestamp milestones."
+      - name: order_items
+        description: "Raw order line items with seller, product, price, and freight."
+      - name: order_payments
+        description: "Raw payment details for each order."
+      - name: order_reviews
+        description: "Raw customer reviews and score ratings."
+      - name: customers
+        description: "Raw customer information and zip code location."
+      - name: sellers
+        description: "Raw seller information and zip code location."
+      - name: products
+        description: "Raw product dimensions and metadata."
+      - name: product_category_name_translation
+        description: "Translation table mapping Portuguese product categories to English."
+      - name: geolocation
+        description: "Raw geolocation data mapping zip codes to latitude and longitude."
