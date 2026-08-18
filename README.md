@@ -13,7 +13,6 @@
 
 ## Table of Contents
 
-- [Why This Project Exists](#-why-this-project-exists)
 - [System Architecture](#-system-architecture)
 - [Tech Stack](#-tech-stack)
 - [Dataset Overview](#-dataset-overview)
@@ -27,25 +26,6 @@
 - [How to Reproduce](#-how-to-reproduce)
 - [Project Structure](#-project-structure)
 - [Limitations & Future Work](#-limitations--future-work)
-
----
-
-## 💡 Why This Project Exists
-
-Most student analytics portfolios stop at "I loaded a CSV into pandas and made some charts." That demonstrates notebook literacy but says nothing about whether a candidate can operate inside a **real analytics stack** — where data arrives raw, needs to be modeled relationally, transformed reliably, tested for quality, refreshed on a schedule, and consumed by business stakeholders through a dashboard.
-
-This project simulates that real-world environment **end-to-end**:
-
-| What a Notebook Project Shows | What This Project Shows |
-| :--- | :--- |
-| "I can read a CSV" | Idempotent Python bulk ingestion into a MySQL warehouse |
-| "I can write a query" | 19 modular dbt models across staging → mart → analytics layers |
-| "I can make a chart" | 2-page interactive Power BI dashboard with DAX measures & cross-filtering |
-| "I can clean data" | 19 automated data quality tests enforcing schema contracts |
-| "It runs on my laptop" | Airflow DAG with sequential task dependencies and failure handling |
-| "Here's a bar chart" | Star schema with surrogate keys, conformed date dimension, and RFM segmentation |
-
-**The goal is not just to analyze data — it is to build the infrastructure and workflow an analytics team would actually use, and then use that infrastructure to answer real business questions.**
 
 ---
 
@@ -134,6 +114,9 @@ flowchart TD
 ---
 
 ## ⭐ Data Model — Star Schema
+
+### 📊 Relational Relationship Diagram (Star Schema)
+![Olist Star Schema Data Model](docs/images/data_model.png)
 
 The mart layer implements a **dimensional star schema** optimized for analytical queries and Power BI consumption:
 
@@ -308,6 +291,12 @@ graph LR
 ---
 
 ## 📊 Power BI Executive Dashboard
+
+### 🖥️ Page 1: Executive Overview Dashboard Screenshot
+![Power BI Dashboard - Executive Overview](docs/images/dashboard_page1.png)
+
+### 🖥️ Page 2: Delivery & Retention Deep Dive Screenshot
+![Power BI Dashboard - Delivery & Retention Deep Dive](docs/images/dashboard_page2.png)
 
 Connected live to MySQL in **Import Mode** with a dedicated `_Measures` table housing 8 DAX formulas.
 
@@ -554,12 +543,6 @@ olist-analytics-pipeline/
 | **No real-time streaming** | Add Kafka or Debezium for real-time event processing and near-real-time dashboard refresh |
 | **Hardcoded review scores** | Import `stg_order_reviews` into Power BI and compute On-Time vs Late review scores dynamically via DAX `CALCULATE` filters |
 | **No CI/CD** | Add GitHub Actions workflow to run `dbt build` and `dbt test` on every PR, with Slack/email notifications on failure |
-
----
-
-## 📜 License
-
-This project uses the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ---
 
